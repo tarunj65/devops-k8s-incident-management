@@ -49,4 +49,3 @@
         name: kubelet
         enabled: true
         state: started
-
