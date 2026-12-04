@@ -4,7 +4,7 @@
   become: true
 
   vars:
-    control_plane_ip: "10.0.1.89"
+    control_plane_ip: "10.0.1.25"
     pod_network_cidr: "192.168.0.0/16"
     cri_socket: "unix:///run/containerd/containerd.sock"
 
@@ -42,4 +42,3 @@
         owner: ubuntu
         group: ubuntu
         mode: "0600"
-
