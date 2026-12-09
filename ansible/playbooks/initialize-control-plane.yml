@@ -4,10 +4,10 @@
   become: true
 
   vars:
-    control_plane_ip: "10.0.1.25"
+    control_plane_ip: "{{ ansible_facts['default_ipv4']['address'] }}"
     pod_network_cidr: "192.168.0.0/16"
     cri_socket: "unix:///run/containerd/containerd.sock"
-
+  
   tasks:
     - name: Check whether Kubernetes is already initialized
       ansible.builtin.stat:
