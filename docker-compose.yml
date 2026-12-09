@@ -29,10 +29,8 @@ services:
 
     ports:
       - "127.0.0.1:8000:8000"
-
     environment:
-      DATABASE_URL: postgresql+psycopg://incident_user:${POSTGRES_PASSWORD}@postgres:5432/incident_db
-
+      DATABASE_URL: "postgresql+psycopg://incident_user:${POSTGRES_PASSWORD_ENCODED:?Set encoded password}@postgres:5432/incident_db"
     depends_on:
       postgres:
         condition: service_healthy
