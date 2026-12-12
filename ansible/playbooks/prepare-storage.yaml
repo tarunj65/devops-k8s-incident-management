@@ -1,0 +1,23 @@
+
+---
+- name: Prepare PostgreSQL local persistent storage
+  hosts: workers
+  become: true
+
+  vars:
+    postgres_data_directory: /var/lib/incident-postgres
+
+  tasks:
+    - name: Check whether PostgreSQL storage directory exists
+      ansible.builtin.stat:
+        path: "{{ postgres_data_directory }}"
+      register: postgres_storage
+
+    - name: Create PostgreSQL persistent storage directory
+      ansible.builtin.file:
+        path: "{{ postgres_data_directory }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+      when: not postgres_storage.stat.exists

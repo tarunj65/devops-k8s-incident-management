@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: incident-config
+  namespace: incident-management
+data:
+  POSTGRES_USER: incident_user
+  POSTGRES_DB: incident_db
+

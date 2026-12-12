@@ -1,12 +1,35 @@
+# Python virtual environments
 .venv/
+venv/
+
+# Python cache and compiled files
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Git
 .git/
 .github/
-.pytest_cache/
-.__pycache__/
-.pyc
+.gitignore
+
+# Environment variables and credentials
 .env
 .env.*
+**/*.pem
+**/*.key
+
+# Infrastructure and deployment configurations
+terraform/
+ansible/
+kubernetes/
+
+# Development and documentation
 tests/
+docs/
 *.md
 docker-compose.yml
 
