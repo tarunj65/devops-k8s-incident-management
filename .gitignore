@@ -56,3 +56,4 @@ ansible/inventory/hosts.ini
 id_rsa
 id_ed25519
 
+jenkins/.env
