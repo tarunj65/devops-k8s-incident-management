@@ -29,6 +29,19 @@ kubectl wait \
 kubectl apply \
     -f kubernetes/monitoring/fastapi-servicemonitor.yaml
 
+echo "Provisioning FastAPI Grafana dashboard..."
+
+kubectl create configmap fastapi-observability-dashboard \
+    --from-file=kubernetes/monitoring/dashboards/fastapi-observability.json \
+    --namespace monitoring \
+    --dry-run=client -o yaml \
+    | kubectl apply -f -
+
+kubectl label configmap fastapi-observability-dashboard \
+    grafana_dashboard=1 \
+    --namespace monitoring \
+    --overwrite
+
 kubectl get pods -n monitoring
 
 kubectl get servicemonitors -n monitoring
