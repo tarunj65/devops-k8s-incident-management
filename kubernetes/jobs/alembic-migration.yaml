@@ -9,9 +9,10 @@ metadata:
     app: alembic-migration
 
 spec:
+  ttlSecondsAfterFinished: 3600
   backoffLimit: 3
   activeDeadlineSeconds: 300
-
+  
   template:
     metadata:
       labels:

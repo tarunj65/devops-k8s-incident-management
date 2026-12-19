@@ -1,0 +1,32 @@
+
+services:
+  jenkins:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: incident-jenkins:1.0.0
+    container_name: incident-jenkins
+
+    restart: unless-stopped
+
+    network_mode: host
+
+    environment:
+      JAVA_OPTS: "-Xms512m -Xmx1536m"
+      JENKINS_OPTS: "--httpPort=8080 --httpListenAddress=127.0.0.1"
+
+    group_add:
+      - "${DOCKER_GID:?Set DOCKER_GID in .env}"
+
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+
+    mem_limit: 3g
+    cpus: 2.0
+
+volumes:
+  jenkins_home:
+    name: incident_jenkins_home
+

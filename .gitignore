@@ -4,41 +4,39 @@ __pycache__/
 *.pyc
 .pytest_cache/
 *.egg-info/
+.coverage
+htmlcov/
 
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
 
-# IDE
+# IDE and local files
 .vscode/
 .idea/
+.DS_Store
 
 # Terraform
 .terraform/
 *.tfstate
 *.tfstate.*
 *.tfvars
-!*.tfvars.example
-crash.log
-
-
-# Local files
-.DS_Store
-
-# Terraform
-**/.terraform/
-*.tfstate
-*.tfstate.*
-*.tfvars
 *.tfvars.json
+!*.tfvars.example
+
+# Terraform saved plans
+tfplan
+tfplan.*
+*.tfplan
+
+# Terraform crash and override files
 crash.log
 crash.*.log
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
-!*.tfvars.example
 
 # Ansible
 ansible/inventory/hosts.ini
@@ -49,10 +47,15 @@ ansible/inventory/hosts.ini
 **/.kube/config
 **/kubeconfig
 **/kubeconfig.yaml
+**/incident-lab-config
+**/incident-jenkins-config
 
 # SSH credentials
 *.pem
 *.key
 id_rsa
 id_ed25519
+
+# Jenkins local environment
+jenkins/.env
 
